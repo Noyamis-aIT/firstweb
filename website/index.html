@@ -215,7 +215,7 @@ footer{padding:35px 0;border-top:1px solid var(--line);background:#050d17}.foote
 <section class="game-section" id="game" data-page="game"><div class="wrap"><div class="game-head reveal"><div><div class="eyebrow">Immersive training arena</div><h2 class="section-title">Step onto the 3D court.</h2></div><p class="muted">Move, read the ball and choose your touch. Play against a training rival with live ball physics in a real-time 3D scene.</p></div><div class="game-guide"><div><b>01 · MOVE</b><span>Use A/D and W/S to position yourself under the ball.</span></div><div><b>02 · CONTROL</b><span>Receive first, then set to prepare your attack.</span></div><div><b>03 · FINISH</b><span>Jump near the ball and press L or Spike to attack.</span></div><div><b>04 · RESET</b><span>Watch the score and serve indicator between rallies.</span></div></div><div class="game-shell reveal"><div class="game-bar"><div class="game-name"><i></i> RALLY / PRACTICE SESSION</div><div class="scoreboard"><div><small>YOU</small><span id="playerScore">0</span></div><span style="color:var(--muted)">:</span><div><small>RIVAL</small><span id="rivalScore">0</span></div></div><div id="gameStatus" class="muted" style="font-size:.75rem">Ready when you are</div></div><div class="game-stage"><canvas id="court3d" aria-label="3D volleyball practice court"></canvas><div class="game-hud"><strong>LIVE TRAINING</strong><br><span id="hudText">Press start to begin</span></div></div><div class="game-controls"><div class="keys"><kbd>A</kbd><kbd>D</kbd> Left/right · <kbd>W</kbd><kbd>S</kbd> Front/back · <kbd>SPACE</kbd> Jump · <kbd>I</kbd> Receive · <kbd>K</kbd> Set · <kbd>L</kbd> Spike</div><div class="game-actions"><button id="startGame" class="primary">Start match</button><button id="receiveBtn">Receive</button><button id="setBtn">Set</button><button id="spikeBtn">Spike</button><button id="resetGame">Reset</button></div></div><div class="touch-controls"><button id="leftBtn">◀</button><button id="backBtn">BACK</button><button id="jumpBtn" class="primary">JUMP</button><button id="forwardBtn">FRONT</button><button id="rightBtn">▶</button></div></div><p class="muted" style="font-size:.72rem;margin-top:14px">Practice simulation: use the keyboard or touch controls. The game is an interactive training experience, not a replacement for coaching or real court play.</p></div></section>
 <section class="community" id="community" data-page="signin"><div class="wrap">
 <div class="section-head reveal"><div><div class="eyebrow">Your player space</div><h2 class="section-title">Your profile. Your progress.</h2></div><p class="muted">Create a player profile without an email address. Your profile and training progress are saved to Supabase.</p></div>
-<div class="community-benefits"><div><b>PLAYER PROFILE</b><span>Your profile is linked to your account.</span></div><div><b>TRAINING HISTORY</b><span>Practice sessions and points sync to Supabase.</span></div><div><b>COMMUNITY</b><span>See player rankings from the RALLY database.</span></div></div>
+<div class="community-benefits"><div><b>PLAYER PROFILE</b><span>Your player profile is saved securely to Supabase.</span></div><div><b>TRAINING HISTORY</b><span>Practice sessions and points sync to Supabase.</span></div><div><b>COMMUNITY</b><span>See player rankings from the RALLY database.</span></div></div>
 <div class="community-grid">
 <div class="panel reveal auth-panel" id="authPanel"><h3 id="authTitle">Create your player profile</h3><p class="auth-subtitle" id="authSubtitle">No email or password needed. Choose your player name and save your profile to Supabase.</p>
 <form id="authForm">
@@ -224,8 +224,9 @@ footer{padding:35px 0;border-top:1px solid var(--line);background:#050d17}.foote
 <div class="avatar-picker" id="avatarPicker"><label>CHOOSE A READY-MADE AVATAR</label><div class="avatar-options" id="avatarOptions"><button class="avatar-option" type="button" data-avatar="🏐" aria-label="Volleyball" aria-pressed="true">🏐</button><button class="avatar-option" type="button" data-avatar="🏆" aria-label="Trophy" aria-pressed="false">🏆</button><button class="avatar-option" type="button" data-avatar="⚡" aria-label="Lightning" aria-pressed="false">⚡</button><button class="avatar-option" type="button" data-avatar="🔥" aria-label="Fire" aria-pressed="false">🔥</button><button class="avatar-option" type="button" data-avatar="🦅" aria-label="Eagle" aria-pressed="false">🦅</button><button class="avatar-option" type="button" data-avatar="🐺" aria-label="Wolf" aria-pressed="false">🐺</button><button class="avatar-option" type="button" data-avatar="🌟" aria-label="Star" aria-pressed="false">🌟</button><button class="avatar-option" type="button" data-avatar="🎯" aria-label="Target" aria-pressed="false">🎯</button></div><div class="avatar-upload-row"><label class="avatar-upload-label" for="avatarUpload">＋ Upload from gallery</label><input id="avatarUpload" type="file" accept="image/jpeg,image/png,image/webp"><span class="avatar-preview-note" id="avatarPreviewNote">Or choose a photo from your device.</span></div></div>
 <div class="field" id="bioField"><label for="bio">SHORT BIO (OPTIONAL)</label><input id="bio" maxlength="100" placeholder="Setter • Outside hitter • Volleyball fan"></div>
 <div class="auth-actions"><button class="btn" id="authSubmit" type="submit">Create profile ↗</button></div>
-</form><div class="notice" id="authNotice" aria-live="polite"></div></div>
-<div class="panel reveal"><div class="profile-top"><div class="avatar" id="avatar">VB</div><div><h3 id="profileName" style="margin:0">Your player card</h3><div class="muted" id="profileEmail" style="font-size:.75rem">Your profile will appear here after you save it</div></div></div><div class="profile-stats"><div><strong id="totalPoints">0</strong><span>Training points</span></div><div><strong id="totalSessions">0</strong><span>Sessions saved</span></div></div><button class="link-btn" id="signOut" type="button" hidden>Sign out</button><div class="notice" id="profileNotice" aria-live="polite"></div></div>
+</form>
+<details class="recovery-panel"><summary>Already have a recovery code?</summary><p class="muted" style="font-size:.75rem">Paste the recovery code you saved when you created your profile to restore it on this device.</p><input id="recoveryInput" aria-label="Player recovery code" placeholder="Paste your recovery code"><button class="btn small" id="restoreProfile" type="button">Restore profile ↗</button></details><div class="notice" id="authNotice" aria-live="polite"></div></div>
+<div class="panel reveal"><div class="profile-top"><div class="avatar" id="avatar">VB</div><div><h3 id="profileName" style="margin:0">Your player card</h3><div class="muted" id="profileEmail" style="font-size:.75rem">Your profile will appear here after you save it</div></div></div><div class="profile-stats"><div><strong id="totalPoints">0</strong><span>Training points</span></div><div><strong id="totalSessions">0</strong><span>Sessions saved</span></div></div><button class="link-btn" id="signOut" type="button" hidden>Forget this device</button><div class="notice" id="profileNotice" aria-live="polite"></div></div>
 <div class="panel reveal"><h3>Community leaderboard</h3><p class="muted" style="font-size:.8rem">Top players by saved training points.</p><ol class="leaderboard" id="leaderboard"><li>Create a profile to load the community rankings.</li></ol></div>
 <div class="panel reveal"><h3>Keep learning</h3><p class="muted">The best players never stop learning. Explore the fundamentals, practice your timing, and celebrate every improvement.</p><a class="btn small" href="#skills">Explore the skills ↗</a></div>
 </div></div></section>
@@ -234,8 +235,8 @@ footer{padding:35px 0;border-top:1px solid var(--line);background:#050d17}.foote
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from "three";
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm";
-const supabase = createClient("https://eucikcjcidtmnvcrmfcm.supabase.co", "sb_publishable_JAvB2PqaZ6SMktFdOS5_Mg_3HY1Es6E");
+const PROFILE_API="https://eucikcjcidtmnvcrmfcm.supabase.co/functions/v1/rally-player-profiles";
+const PROFILE_API_KEY="sb_publishable_JAvB2PqaZ6SMktFdOS5_Mg_3HY1Es6E";
 const $=id=>document.getElementById(id);
 const pageForHash={home:"home",discover:"discover",skills:"techniques",game:"game",community:"signin"};
 function showPage(page,hashTarget){
@@ -299,15 +300,24 @@ updateScrollEffects();
 
 /* Supabase-backed player accounts, profiles, avatars and training history */
 const LEGACY_PROFILE_KEY="vball_player_profile_v1";
-let session=null,profile=null,currentUser=null;
+const PLAYER_CREDENTIALS_KEY="rally_player_credentials_v1";
+let session=null,profile=null,credentials=null;
 const notice=(id,msg)=>$(id).textContent=msg;
 let selectedAvatar="🏐",selectedAvatarImage="",avatarChanged=false;
 function legacyProfile(){try{return JSON.parse(localStorage.getItem(LEGACY_PROFILE_KEY)||"null")}catch{return null}}
+async function profileApi(action,payload={},auth=true){
+ const headers={"Content-Type":"application/json","apikey":PROFILE_API_KEY};
+ if(auth&&credentials){headers["x-player-id"]=credentials.id;headers["x-player-token"]=credentials.token;}
+ const response=await fetch(PROFILE_API,{method:"POST",headers,body:JSON.stringify({action,...payload})});
+ const result=await response.json().catch(()=>({error:"The profile service returned an invalid response."}));
+ if(!response.ok)throw new Error(result.error||"Profile request failed ("+response.status+").");
+ return result;
+}
 function setProfileFormMode(){
  $("usernameField").hidden=false;$("avatarPicker").hidden=false;$("bioField").hidden=false;
  $("username").required=true;
  $("authTitle").textContent=profile?"Update your player profile":"Create your player profile";
- $("authSubtitle").textContent=profile?"Your changes will sync to your RALLY profile in Supabase.":"No email or password needed. Choose a player name and save your profile to Supabase.";
+ $("authSubtitle").textContent=profile?"Your changes will sync to your RALLY profile in Supabase.":"No email or password needed. Choose a player name and save it to Supabase.";
  $("authSubmit").textContent=profile?"Save profile changes ↗":"Create profile ↗";
 }
 function chooseAvatar(value){selectedAvatar=value;selectedAvatarImage="";avatarChanged=true;$("avatarChoice").value=value;$("avatarPreviewNote").textContent="Ready-made avatar selected.";renderAvatarPreview();document.querySelectorAll(".avatar-option").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.avatar===value)));}
@@ -325,8 +335,8 @@ $("avatarUpload").addEventListener("change",e=>{
    ctx.drawImage(img,(size-w)/2,(size-h)/2,w,h);
    selectedAvatarImage=canvas.toDataURL("image/jpeg",.82);selectedAvatar="";avatarChanged=true;
    $("avatarChoice").value="";document.querySelectorAll(".avatar-option").forEach(b=>b.setAttribute("aria-pressed","false"));
-   $("avatarPreviewNote").textContent="Photo cropped and ready to upload to your account.";
-   notice("authNotice","Photo ready. Create your account to save it.");renderAvatarPreview();
+   $("avatarPreviewNote").textContent="Photo cropped and ready to upload.";
+   notice("authNotice","Photo ready. Save your profile to upload it.");renderAvatarPreview();
   };
   img.onerror=()=>notice("authNotice","That image could not be opened. Try another photo.");
   img.src=reader.result;
@@ -338,22 +348,11 @@ function renderAvatarPreview(){
  const html=image?'<img src="'+image+'" alt="Player profile photo">':(selectedAvatar||profile?.avatar_emoji||"🏐");
  $("avatar").innerHTML=html;$("navAvatar").innerHTML=html;
 }
-async function uploadAvatar(user){
- if(!avatarChanged)return profile?.avatar_url||null;
- if(!selectedAvatarImage)return null;
- if(!selectedAvatarImage.startsWith("data:"))return selectedAvatarImage;
- const blob=await fetch(selectedAvatarImage).then(r=>r.blob());
- const path=user.id+"/avatar.jpg";
- const {error}=await supabase.storage.from("avatars").upload(path,blob,{upsert:true,contentType:"image/jpeg",cacheControl:"3600"});
- if(error)throw error;
- const {data}=supabase.storage.from("avatars").getPublicUrl(path);
- return data.publicUrl+"?v="+Date.now();
-}
 function renderProfile(){
  const navLabel=$("navProfileLabel"),navAvatar=$("navAvatar");
  if(navLabel&&navAvatar){
-  navLabel.textContent=profile?profile.username||currentUser?.email||"Player":"Create profile";
-  navAvatar.innerHTML=profile?(profile.avatar_url?`<img src="${profile.avatar_url}" alt="">`:(profile.avatar_emoji||"🏐")):"+";
+  navLabel.textContent=profile?profile.username||"Player":"Create profile";
+  navAvatar.innerHTML=profile?(profile.avatar_url?'<img src="'+profile.avatar_url+'" alt="">':(profile.avatar_emoji||"🏐")):"+";
   $("navProfileCta").setAttribute("aria-label",profile?"Open "+(profile.username||"player")+"'s profile":"Create your player profile");
  }
  if(!profile){
@@ -361,109 +360,109 @@ function renderProfile(){
   $("profileEmail").textContent="Your profile will appear here after you save it";
   $("avatar").textContent="VB";$("navAvatar").textContent="+";
   $("totalPoints").textContent="0";$("totalSessions").textContent="0";
-  $("signOut").hidden=true;
-  return;
+  $("signOut").hidden=true;setProfileFormMode();return;
  }
  $("profileName").textContent=profile.username||"RALLY Player";
- $("profileEmail").textContent=currentUser?.is_anonymous?"Saved to Supabase • this browser session":(currentUser?.email||profile.bio||"Saved to your RALLY account");
+ $("profileEmail").textContent="Saved to Supabase • this browser";
  $("avatar").innerHTML=profile.avatar_url?'<img src="'+profile.avatar_url+'" alt="Player profile photo">':(profile.avatar_emoji||"🏐");
  $("totalPoints").textContent=profile.points||0;
  $("totalSessions").textContent=profile.sessions||0;
- $("signOut").hidden=!!currentUser?.is_anonymous;
+ $("signOut").hidden=false;
  $("username").value=profile.username||"";
  $("bio").value=profile.bio||"";
  selectedAvatar=profile.avatar_emoji||"🏐";
  selectedAvatarImage=profile.avatar_url||"";avatarChanged=false;
  $("avatarChoice").value=selectedAvatar;
  document.querySelectorAll(".avatar-option").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.avatar===selectedAvatar)));
- $("avatarPreviewNote").textContent=profile.avatar_url?"Your account photo is saved online.":"Ready-made avatar selected.";
+ $("avatarPreviewNote").textContent=profile.avatar_url?"Your player photo is saved online.":"Ready-made avatar selected.";
  setProfileFormMode();
 }
-async function loadProfile(user){
- currentUser=user;session=user;
- const {data,error}=await supabase.from("profiles")
-  .select("id,username,avatar_url,avatar_emoji,bio,points,sessions")
-  .eq("id",user.id).maybeSingle();
- if(error)throw error;
- profile=data||{id:user.id,username:user.user_metadata?.username||"",avatar_url:null,avatar_emoji:"🏐",bio:"",points:0,sessions:0};
- renderProfile();
- await loadLeaderboard();
+async function loadProfile(){
+ const result=await profileApi("get");
+ profile=result.profile;session=credentials;renderProfile();await loadLeaderboard();
 }
 async function saveProfileToSupabase(){
- if(!currentUser)throw new Error("Please sign in first.");
  const username=$("username").value.trim();
  if(username.length<2||username.length>24)throw new Error("Choose a player name between 2 and 24 characters.");
- const avatarUrl=await uploadAvatar(currentUser);
- const avatarEmoji=selectedAvatar||"🏐";
- const updates={id:currentUser.id,username,avatar_url:avatarUrl,avatar_emoji:avatarEmoji,bio:$("bio").value.trim().slice(0,100),updated_at:new Date().toISOString()};
- const {data,error}=await supabase.from("profiles").upsert(updates,{onConflict:"id"}).select().single();
- if(error)throw error;
- profile={...profile,...data};
+ const payload={username,avatarEmoji:selectedAvatar||"🏐",bio:$("bio").value.trim().slice(0,100)};
+ if(avatarChanged&&selectedAvatarImage?.startsWith("data:"))payload.avatarData=selectedAvatarImage;
+ else if(avatarChanged)payload.avatarUrl=null;
+ if(!credentials){
+  const result=await profileApi("create",payload,false);
+  profile=result.profile;
+  const parts=result.recoveryCode.split(".");
+  credentials={id:parts[0],token:parts[1]};
+  localStorage.setItem(PLAYER_CREDENTIALS_KEY,JSON.stringify(credentials));
+  session=credentials;
+  renderProfile();
+  notice("authNotice","Profile saved! IMPORTANT — copy and keep your recovery code: "+result.recoveryCode);
+  if(result.warning)notice("profileNotice",result.warning);
+ }else{
+  const result=await profileApi("update",payload);
+  profile=result.profile;renderProfile();
+  notice("authNotice","Your profile changes are saved to Supabase.");
+ }
  selectedAvatarImage=profile.avatar_url||"";avatarChanged=false;
- renderProfile();
- notice("authNotice",currentUser?.is_anonymous?"Your profile is saved to Supabase. Keep this browser session to continue using it; anonymous profiles cannot be recovered on another device.":"Your profile is saved to Supabase.");
  await loadLeaderboard();
 }
 $("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const button=$("authSubmit");button.disabled=true;
+ e.preventDefault();const button=$("authSubmit");button.disabled=true;
  try{
-  const username=$("username").value.trim();
-  if(username.length<2||username.length>24)throw new Error("Choose a player name between 2 and 24 characters.");
-  if(!currentUser){
-   const {data,error}=await supabase.auth.signInAnonymously({options:{data:{username,avatar_emoji:selectedAvatar||"🏐",bio:$("bio").value.trim().slice(0,100)}}});
-   if(error)throw error;
-   currentUser=data.user;session=data.session;
-  }
-  await loadProfile(currentUser);
+  if(credentials&&!profile)await loadProfile();
   await saveProfileToSupabase();
- }catch(error){
-  const message=error.message||"Something went wrong. Please try again.";
-  notice("authNotice",message.toLowerCase().includes("anonymous")?"Email-free profiles need Anonymous Sign-Ins enabled in the Supabase Auth settings. Enable it, then try again.":message);
- }finally{button.disabled=false;}
+ }catch(error){notice("authNotice",error.message||"Something went wrong. Please try again.");}
+ finally{button.disabled=false;}
 });
-$("signOut").addEventListener("click",async()=>{
- const {error}=await supabase.auth.signOut();
- if(error){notice("profileNotice",error.message);return;}
- currentUser=null;session=null;profile=null;renderProfile();setProfileFormMode();
- notice("authNotice","You have signed out.");
- await loadLeaderboard();
+$("restoreProfile").addEventListener("click",async()=>{
+ const button=$("restoreProfile");button.disabled=true;
+ try{
+  const code=$("recoveryInput").value.trim();
+  const split=code.indexOf(".");
+  if(split<1)throw new Error("Enter the full recovery code, including the dot.");
+  credentials={id:code.slice(0,split),token:code.slice(split+1)};
+  const result=await profileApi("get");
+  profile=result.profile;session=credentials;
+  localStorage.setItem(PLAYER_CREDENTIALS_KEY,JSON.stringify(credentials));
+  $("recoveryInput").value="";renderProfile();await loadLeaderboard();
+  notice("authNotice","Your RALLY profile has been restored on this device.");
+ }catch(error){credentials=null;session=null;localStorage.removeItem(PLAYER_CREDENTIALS_KEY);notice("authNotice",error.message||"Could not restore this profile.");}
+ finally{button.disabled=false;}
+});
+$("signOut").addEventListener("click",()=>{
+ credentials=null;session=null;profile=null;localStorage.removeItem(PLAYER_CREDENTIALS_KEY);
+ renderProfile();notice("authNotice","This device no longer has your player profile saved. Your Supabase profile has not been deleted.");
 });
 async function loadLeaderboard(){
  const list=$("leaderboard");list.replaceChildren();
- if(!currentUser){const li=document.createElement("li");li.textContent="Create a profile to see the RALLY community rankings.";list.append(li);return;}
- const {data,error}=await supabase.from("profiles").select("username,points,sessions").order("points",{ascending:false}).order("sessions",{ascending:false}).limit(10);
- if(error){const li=document.createElement("li");li.textContent="Leaderboard is temporarily unavailable.";list.append(li);return;}
- if(!data?.length){const li=document.createElement("li");li.textContent="Be the first player on the leaderboard — complete a training session!";list.append(li);return;}
- data.forEach((player,index)=>{const li=document.createElement("li");li.textContent=(player.username||"RALLY Player")+" — "+(player.points||0)+" points";list.append(li);});
+ try{
+  const result=await profileApi("leaderboard",{},false),players=result.players||[];
+  if(!players.length){const li=document.createElement("li");li.textContent="Be the first player on the leaderboard — complete a training session!";list.append(li);return;}
+  players.forEach(player=>{const li=document.createElement("li");li.textContent=(player.username||"RALLY Player")+" — "+(player.points||0)+" points";list.append(li);});
+ }catch(error){const li=document.createElement("li");li.textContent="Leaderboard is temporarily unavailable.";list.append(li);}
 }
 async function saveTraining(skill,points){
- if(!currentUser||points<=0)return;
- const {error}=await supabase.from("training_sessions").insert({user_id:currentUser.id,skill,points});
- if(error){notice("profileNotice","Training could not sync: "+error.message);return;}
- const {data}=await supabase.from("profiles").select("id,username,avatar_url,avatar_emoji,bio,points,sessions").eq("id",currentUser.id).maybeSingle();
- if(data){profile=data;renderProfile();await loadLeaderboard();}
+ if(!credentials||points<=0)return;
+ try{const result=await profileApi("training",{skill,points});profile=result.profile;renderProfile();await loadLeaderboard();}
+ catch(error){notice("profileNotice","Training could not sync: "+error.message);}
 }
 setProfileFormMode();
 const legacy=legacyProfile();
-if(legacy){
+if(legacy&&!localStorage.getItem(PLAYER_CREDENTIALS_KEY)){
  $("username").value=legacy.username||"";
  $("bio").value=legacy.bio||"";
- if(legacy.avatarImage){selectedAvatarImage=legacy.avatarImage;selectedAvatar="";}
+ if(legacy.avatarImage){selectedAvatarImage=legacy.avatarImage;selectedAvatar="";avatarChanged=true;renderAvatarPreview();}
  else if(legacy.avatar){selectedAvatar=legacy.avatar;chooseAvatar(legacy.avatar);}
- if(legacy.avatarImage){selectedAvatarImage=legacy.avatarImage;avatarChanged=true;renderAvatarPreview();}
- notice("authNotice","We found your older browser profile. Save this form to move its player details to Supabase.");
+ notice("authNotice","We found your older browser profile. Save this form to create its Supabase player profile.");
 }
-const {data:{session:initialSession}}=await supabase.auth.getSession();
-if(initialSession?.user){
- try{await loadProfile(initialSession.user);notice("authNotice","Your Supabase profile is loaded.");}
- catch(error){notice("authNotice","Could not load your profile: "+error.message);}
-}else{renderProfile();await loadLeaderboard();}
-supabase.auth.onAuthStateChange((event,newSession)=>{
- currentUser=newSession?.user||null;session=currentUser;
- if(currentUser){Promise.resolve().then(()=>loadProfile(currentUser)).catch(error=>notice("authNotice",error.message));}
- else if(event==="SIGNED_OUT"){profile=null;renderProfile();Promise.resolve().then(loadLeaderboard);}
-});
+try{
+ const stored=JSON.parse(localStorage.getItem(PLAYER_CREDENTIALS_KEY)||"null");
+ if(stored?.id&&stored?.token){credentials=stored;session=stored;await loadProfile();notice("authNotice","Your RALLY profile is loaded.");}
+ else{renderProfile();await loadLeaderboard();}
+}catch(error){
+ credentials=null;session=null;profile=null;localStorage.removeItem(PLAYER_CREDENTIALS_KEY);
+ renderProfile();await loadLeaderboard();
+ notice("authNotice","Your saved player credentials could not be verified. Restore your profile using its recovery code.");
+}
 
 /* 3D court and lightweight volleyball physics */
 const canvas=$("court3d"),scene=new THREE.Scene();scene.background=new THREE.Color(0x071522);scene.fog=new THREE.Fog(0x071522,18,38);
