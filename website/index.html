@@ -92,7 +92,6 @@ document.addEventListener("click",e=>{
   e.preventDefault();showPage(page,id);
 });
 showPage(pageForHash[location.hash.slice(1)]||"home",location.hash.slice(1)||"home");
-const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
 $("menu").addEventListener("click",()=>$("navlinks").classList.toggle("open"));
 document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("open")));
