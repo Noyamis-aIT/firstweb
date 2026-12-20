@@ -145,6 +145,28 @@ blockquote{margin:28px 0;padding:18px 22px 18px 25px;border-left:3px solid var(-
 .navlinks{font-family:var(--font-ui);letter-spacing:.01em}
 @media(max-width:700px){.section-title{letter-spacing:-.025em}.hero h1{letter-spacing:-.045em}}
 
+
+/* RALLY editorial typography system — stronger, visible contrast */
+:root{--font-display:"Barlow Condensed",sans-serif;--font-body:"DM Sans",sans-serif;--font-editorial:"Playfair Display",Georgia,serif;--font-tech:"Space Grotesk",sans-serif}
+body{font-family:var(--font-body)}
+h1,h2,.section-title,.brand,.hero-meta strong,.scoreboard,.image-label,.why-copy,.footer strong{font-family:var(--font-display);font-stretch:condensed}
+h2,.section-title{font-weight:900;letter-spacing:-.045em}
+.hero h1{font-family:var(--font-display);font-weight:900;letter-spacing:-.055em}
+.hero h1 span{font-family:var(--font-editorial);font-style:italic;font-weight:600;letter-spacing:-.065em;text-transform:none;line-height:.98}
+.hero p,.intro-copy>p,.why-grid p{font-size:1.02rem;line-height:1.95;letter-spacing:.005em}
+.eyebrow,.navlinks,.btn,.game-name,.game-hud,.keys,.field label,.auth-panel .field label,.skill small,.facts span,.profile-stats span,.home-feature>span,.system-number{font-family:var(--font-tech);letter-spacing:.13em}
+.eyebrow{font-size:.68rem}
+.section-title{max-width:900px}
+.section-title em,.section-head em,.game-head em,.home-bottom em{font-family:var(--font-editorial);font-weight:600;text-transform:none;color:var(--cyan);letter-spacing:-.035em}
+.skill h3,.why-point b,.panel h3,.home-feature h3,.home-bottom h3,.rotation-panel h3,.info-card h3,.system-card h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.015em}
+.skill p,.home-feature p,.info-card p,.system-card p,.system-card li{font-family:var(--font-body);line-height:1.85}
+.ticker-track{font-family:var(--font-tech);font-weight:700;letter-spacing:.19em}
+.game-name,.game-hud,.game-controls,.game-actions button{font-family:var(--font-tech)}
+.panel h3,.auth-panel h3{letter-spacing:-.025em}
+.panel .muted,.auth-subtitle{font-family:var(--font-editorial);font-style:italic;font-size:1rem;line-height:1.65}
+footer .footer>span{font-family:var(--font-tech);letter-spacing:.025em}
+@media(max-width:700px){.hero h1 span{font-size:.78em}.section-title{line-height:.98}.hero p{font-size:.96rem}}
+
 </style>
 </head>
 <body>
