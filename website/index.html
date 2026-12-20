@@ -214,21 +214,19 @@ footer{padding:35px 0;border-top:1px solid var(--line);background:#050d17}.foote
 <section data-page="discover"><div class="wrap why-grid"><div class="reveal"><div class="eyebrow">Why volleyball?</div><h2 class="section-title">Fast decisions.<br>Big moments.</h2><p class="muted">Volleyball is more than hitting a ball over a net. It teaches teamwork, discipline, communication and resilience. Every position matters, every touch counts, and every point is a new chance.</p><div class="why-points"><div class="why-point"><b>Teamwork</b><span>Six players moving as one connected unit.</span></div><div class="why-point"><b>Agility</b><span>React quickly and stay ready for the next touch.</span></div><div class="why-point"><b>Strategy</b><span>Read the opponent and find open space.</span></div><div class="why-point"><b>Confidence</b><span>Learn from each point and keep improving.</span></div></div></div><div class="why-photo reveal why-art"><div class="why-lines parallax-layer" data-parallax-speed="0.10"></div><div class="why-ball parallax-layer" data-parallax-speed="0.24"></div><div class="why-copy">ONE<br>TEAM.<br><span>ONE</span><br>RALLY.</div><div class="why-orbit parallax-layer" data-parallax-speed="0.16"></div></div></div></section>
 <section class="game-section" id="game" data-page="game"><div class="wrap"><div class="game-head reveal"><div><div class="eyebrow">Immersive training arena</div><h2 class="section-title">Step onto the 3D court.</h2></div><p class="muted">Move, read the ball and choose your touch. Play against a training rival with live ball physics in a real-time 3D scene.</p></div><div class="game-guide"><div><b>01 · MOVE</b><span>Use A/D and W/S to position yourself under the ball.</span></div><div><b>02 · CONTROL</b><span>Receive first, then set to prepare your attack.</span></div><div><b>03 · FINISH</b><span>Jump near the ball and press L or Spike to attack.</span></div><div><b>04 · RESET</b><span>Watch the score and serve indicator between rallies.</span></div></div><div class="game-shell reveal"><div class="game-bar"><div class="game-name"><i></i> RALLY / PRACTICE SESSION</div><div class="scoreboard"><div><small>YOU</small><span id="playerScore">0</span></div><span style="color:var(--muted)">:</span><div><small>RIVAL</small><span id="rivalScore">0</span></div></div><div id="gameStatus" class="muted" style="font-size:.75rem">Ready when you are</div></div><div class="game-stage"><canvas id="court3d" aria-label="3D volleyball practice court"></canvas><div class="game-hud"><strong>LIVE TRAINING</strong><br><span id="hudText">Press start to begin</span></div></div><div class="game-controls"><div class="keys"><kbd>A</kbd><kbd>D</kbd> Left/right · <kbd>W</kbd><kbd>S</kbd> Front/back · <kbd>SPACE</kbd> Jump · <kbd>I</kbd> Receive · <kbd>K</kbd> Set · <kbd>L</kbd> Spike</div><div class="game-actions"><button id="startGame" class="primary">Start match</button><button id="receiveBtn">Receive</button><button id="setBtn">Set</button><button id="spikeBtn">Spike</button><button id="resetGame">Reset</button></div></div><div class="touch-controls"><button id="leftBtn">◀</button><button id="backBtn">BACK</button><button id="jumpBtn" class="primary">JUMP</button><button id="forwardBtn">FRONT</button><button id="rightBtn">▶</button></div></div><p class="muted" style="font-size:.72rem;margin-top:14px">Practice simulation: use the keyboard or touch controls. The game is an interactive training experience, not a replacement for coaching or real court play.</p></div></section>
 <section class="community" id="community" data-page="signin"><div class="wrap">
-<div class="section-head reveal"><div><div class="eyebrow">Your player space</div><h2 class="section-title">Your profile. Your progress.</h2></div><p class="muted">Create an account to keep your player identity and training progress safely synced with your RALLY account on any device.</p></div>
+<div class="section-head reveal"><div><div class="eyebrow">Your player space</div><h2 class="section-title">Your profile. Your progress.</h2></div><p class="muted">Create a player profile without an email address. Your profile and training progress are saved to Supabase.</p></div>
 <div class="community-benefits"><div><b>PLAYER PROFILE</b><span>Your profile is linked to your account.</span></div><div><b>TRAINING HISTORY</b><span>Practice sessions and points sync to Supabase.</span></div><div><b>COMMUNITY</b><span>See player rankings from the RALLY database.</span></div></div>
 <div class="community-grid">
-<div class="panel reveal auth-panel" id="authPanel"><h3 id="authTitle">Create your player account</h3><p class="auth-subtitle" id="authSubtitle">Use your email and a password to save your profile online.</p>
+<div class="panel reveal auth-panel" id="authPanel"><h3 id="authTitle">Create your player profile</h3><p class="auth-subtitle" id="authSubtitle">No email or password needed. Choose your player name and save your profile to Supabase.</p>
 <form id="authForm">
 <div class="field" id="usernameField"><label for="username">PLAYER NAME</label><input id="username" maxlength="24" minlength="2" placeholder="Choose your display name" autocomplete="nickname" required></div>
-<div class="field" id="emailField"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
-<div class="field" id="passwordField"><label for="password">PASSWORD</label><input id="password" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password" required></div>
 <input id="avatarChoice" type="hidden" value="🏐">
 <div class="avatar-picker" id="avatarPicker"><label>CHOOSE A READY-MADE AVATAR</label><div class="avatar-options" id="avatarOptions"><button class="avatar-option" type="button" data-avatar="🏐" aria-label="Volleyball" aria-pressed="true">🏐</button><button class="avatar-option" type="button" data-avatar="🏆" aria-label="Trophy" aria-pressed="false">🏆</button><button class="avatar-option" type="button" data-avatar="⚡" aria-label="Lightning" aria-pressed="false">⚡</button><button class="avatar-option" type="button" data-avatar="🔥" aria-label="Fire" aria-pressed="false">🔥</button><button class="avatar-option" type="button" data-avatar="🦅" aria-label="Eagle" aria-pressed="false">🦅</button><button class="avatar-option" type="button" data-avatar="🐺" aria-label="Wolf" aria-pressed="false">🐺</button><button class="avatar-option" type="button" data-avatar="🌟" aria-label="Star" aria-pressed="false">🌟</button><button class="avatar-option" type="button" data-avatar="🎯" aria-label="Target" aria-pressed="false">🎯</button></div><div class="avatar-upload-row"><label class="avatar-upload-label" for="avatarUpload">＋ Upload from gallery</label><input id="avatarUpload" type="file" accept="image/jpeg,image/png,image/webp"><span class="avatar-preview-note" id="avatarPreviewNote">Or choose a photo from your device.</span></div></div>
 <div class="field" id="bioField"><label for="bio">SHORT BIO (OPTIONAL)</label><input id="bio" maxlength="100" placeholder="Setter • Outside hitter • Volleyball fan"></div>
-<div class="auth-actions"><button class="btn" id="authSubmit" type="submit">Create account ↗</button><button class="link-btn" id="authToggle" type="button">Already have an account? Sign in</button></div>
+<div class="auth-actions"><button class="btn" id="authSubmit" type="submit">Create profile ↗</button></div>
 </form><div class="notice" id="authNotice" aria-live="polite"></div></div>
-<div class="panel reveal"><div class="profile-top"><div class="avatar" id="avatar">VB</div><div><h3 id="profileName" style="margin:0">Your player card</h3><div class="muted" id="profileEmail" style="font-size:.75rem">Sign in to load your saved profile</div></div></div><div class="profile-stats"><div><strong id="totalPoints">0</strong><span>Training points</span></div><div><strong id="totalSessions">0</strong><span>Sessions saved</span></div></div><button class="link-btn" id="signOut" type="button" hidden>Sign out</button><div class="notice" id="profileNotice" aria-live="polite"></div></div>
-<div class="panel reveal"><h3>Community leaderboard</h3><p class="muted" style="font-size:.8rem">Top players by saved training points.</p><ol class="leaderboard" id="leaderboard"><li>Sign in to load the community rankings.</li></ol></div>
+<div class="panel reveal"><div class="profile-top"><div class="avatar" id="avatar">VB</div><div><h3 id="profileName" style="margin:0">Your player card</h3><div class="muted" id="profileEmail" style="font-size:.75rem">Your profile will appear here after you save it</div></div></div><div class="profile-stats"><div><strong id="totalPoints">0</strong><span>Training points</span></div><div><strong id="totalSessions">0</strong><span>Sessions saved</span></div></div><button class="link-btn" id="signOut" type="button" hidden>Sign out</button><div class="notice" id="profileNotice" aria-live="polite"></div></div>
+<div class="panel reveal"><h3>Community leaderboard</h3><p class="muted" style="font-size:.8rem">Top players by saved training points.</p><ol class="leaderboard" id="leaderboard"><li>Create a profile to load the community rankings.</li></ol></div>
 <div class="panel reveal"><h3>Keep learning</h3><p class="muted">The best players never stop learning. Explore the fundamentals, practice your timing, and celebrate every improvement.</p><a class="btn small" href="#skills">Explore the skills ↗</a></div>
 </div></div></section>
 </main>
@@ -301,23 +299,16 @@ updateScrollEffects();
 
 /* Supabase-backed player accounts, profiles, avatars and training history */
 const LEGACY_PROFILE_KEY="vball_player_profile_v1";
-let session=null,profile=null,currentUser=null,authMode="signup";
+let session=null,profile=null,currentUser=null;
 const notice=(id,msg)=>$(id).textContent=msg;
 let selectedAvatar="🏐",selectedAvatarImage="",avatarChanged=false;
 function legacyProfile(){try{return JSON.parse(localStorage.getItem(LEGACY_PROFILE_KEY)||"null")}catch{return null}}
-function setAuthMode(mode){
- authMode=mode;
- const signingIn=mode==="signin";
- $("usernameField").hidden=signingIn;
- $("emailField").hidden=false;$("passwordField").hidden=false;$("authToggle").hidden=false;$("email").required=true;$("password").required=true;
- $("avatarPicker").hidden=signingIn;
- $("bioField").hidden=signingIn;
- $("username").required=!signingIn;
- $("password").autocomplete=signingIn?"current-password":"new-password";
- $("authTitle").textContent=signingIn?"Welcome back":"Create your player account";
- $("authSubtitle").textContent=signingIn?"Sign in to load your saved profile and training history.":"Use your email and a password to save your profile online.";
- $("authSubmit").textContent=signingIn?"Sign in ↗":"Create account ↗";
- $("authToggle").textContent=signingIn?"New to RALLY? Create an account":"Already have an account? Sign in";
+function setProfileFormMode(){
+ $("usernameField").hidden=false;$("avatarPicker").hidden=false;$("bioField").hidden=false;
+ $("username").required=true;
+ $("authTitle").textContent=profile?"Update your player profile":"Create your player profile";
+ $("authSubtitle").textContent=profile?"Your changes will sync to your RALLY profile in Supabase.":"No email or password needed. Choose a player name and save your profile to Supabase.";
+ $("authSubmit").textContent=profile?"Save profile changes ↗":"Create profile ↗";
 }
 function chooseAvatar(value){selectedAvatar=value;selectedAvatarImage="";avatarChanged=true;$("avatarChoice").value=value;$("avatarPreviewNote").textContent="Ready-made avatar selected.";renderAvatarPreview();document.querySelectorAll(".avatar-option").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.avatar===value)));}
 $("avatarOptions").addEventListener("click",e=>{const b=e.target.closest(".avatar-option");if(b)chooseAvatar(b.dataset.avatar);});
@@ -367,19 +358,18 @@ function renderProfile(){
  }
  if(!profile){
   $("profileName").textContent="Your player card";
-  $("profileEmail").textContent="Sign in to load your saved profile";
+  $("profileEmail").textContent="Your profile will appear here after you save it";
   $("avatar").textContent="VB";$("navAvatar").textContent="+";
   $("totalPoints").textContent="0";$("totalSessions").textContent="0";
   $("signOut").hidden=true;
   return;
  }
  $("profileName").textContent=profile.username||"RALLY Player";
- $("profileEmail").textContent=currentUser?.email||profile.bio||"Saved to your RALLY account";
+ $("profileEmail").textContent=currentUser?.is_anonymous?"Saved to Supabase • this browser session":(currentUser?.email||profile.bio||"Saved to your RALLY account");
  $("avatar").innerHTML=profile.avatar_url?'<img src="'+profile.avatar_url+'" alt="Player profile photo">':(profile.avatar_emoji||"🏐");
  $("totalPoints").textContent=profile.points||0;
  $("totalSessions").textContent=profile.sessions||0;
- $("signOut").hidden=false;
- $("emailField").hidden=true;$("passwordField").hidden=true;$("authToggle").hidden=true;$("email").required=false;$("password").required=false;
+ $("signOut").hidden=!!currentUser?.is_anonymous;
  $("username").value=profile.username||"";
  $("bio").value=profile.bio||"";
  selectedAvatar=profile.avatar_emoji||"🏐";
@@ -387,11 +377,7 @@ function renderProfile(){
  $("avatarChoice").value=selectedAvatar;
  document.querySelectorAll(".avatar-option").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.avatar===selectedAvatar)));
  $("avatarPreviewNote").textContent=profile.avatar_url?"Your account photo is saved online.":"Ready-made avatar selected.";
- $("authTitle").textContent="Update your player profile";
- $("authSubtitle").textContent="Your profile changes will sync to your RALLY account.";
- $("authSubmit").textContent="Save profile changes ↗";
- $("usernameField").hidden=false;$("avatarPicker").hidden=false;$("bioField").hidden=false;
- $("username").required=true;
+ setProfileFormMode();
 }
 async function loadProfile(user){
  currentUser=user;session=user;
@@ -415,56 +401,37 @@ async function saveProfileToSupabase(){
  profile={...profile,...data};
  selectedAvatarImage=profile.avatar_url||"";avatarChanged=false;
  renderProfile();
- notice("authNotice","Your profile is saved to Supabase and will be available when you sign in on another device.");
+ notice("authNotice",currentUser?.is_anonymous?"Your profile is saved to Supabase. Keep this browser session to continue using it; anonymous profiles cannot be recovered on another device.":"Your profile is saved to Supabase.");
  await loadLeaderboard();
 }
-$("authToggle").addEventListener("click",()=>{setAuthMode(authMode==="signup"?"signin":"signup");notice("authNotice","");});
 $("authForm").addEventListener("submit",async e=>{
  e.preventDefault();
- const email=$("email").value.trim(),password=$("password").value;
  const button=$("authSubmit");button.disabled=true;
  try{
-  if(currentUser){
-   await saveProfileToSupabase();
-   return;
-  }
-  if(authMode==="signup"){
-   const username=$("username").value.trim();
-   const chosenAvatarImage=selectedAvatarImage,chosenAvatar=selectedAvatar;
-   if(username.length<2||username.length>24)throw new Error("Choose a player name between 2 and 24 characters.");
-   if(password.length<8)throw new Error("Use a password with at least 8 characters.");
-   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{username,avatar_emoji:selectedAvatar||"🏐",bio:$("bio").value.trim().slice(0,100)}}});
+  const username=$("username").value.trim();
+  if(username.length<2||username.length>24)throw new Error("Choose a player name between 2 and 24 characters.");
+  if(!currentUser){
+   const {data,error}=await supabase.auth.signInAnonymously({options:{data:{username,avatar_emoji:selectedAvatar||"🏐",bio:$("bio").value.trim().slice(0,100)}}});
    if(error)throw error;
-   if(!data.session){
-    notice("authNotice","Account created. Check your email for the confirmation link, then return here and sign in.");
-    setAuthMode("signin");
-    return;
-   }
-   currentUser=data.user;session=data.user;
-   await loadProfile(data.user);
-   if(chosenAvatarImage){selectedAvatarImage=chosenAvatarImage;selectedAvatar=chosenAvatar;avatarChanged=true;renderAvatarPreview();}
-   await saveProfileToSupabase();
-  }else{
-   const {data,error}=await supabase.auth.signInWithPassword({email,password});
-   if(error)throw error;
-   currentUser=data.user;session=data.user;
-   await loadProfile(data.user);
-   notice("authNotice","Welcome back! Your RALLY profile is loaded.");
+   currentUser=data.user;session=data.session;
   }
+  await loadProfile(currentUser);
+  await saveProfileToSupabase();
  }catch(error){
-  notice("authNotice",error.message||"Something went wrong. Please try again.");
+  const message=error.message||"Something went wrong. Please try again.";
+  notice("authNotice",message.toLowerCase().includes("anonymous")?"Email-free profiles need Anonymous Sign-Ins enabled in the Supabase Auth settings. Enable it, then try again.":message);
  }finally{button.disabled=false;}
 });
 $("signOut").addEventListener("click",async()=>{
  const {error}=await supabase.auth.signOut();
  if(error){notice("profileNotice",error.message);return;}
- currentUser=null;session=null;profile=null;renderProfile();setAuthMode("signup");$("password").value="";
+ currentUser=null;session=null;profile=null;renderProfile();setProfileFormMode();
  notice("authNotice","You have signed out.");
  await loadLeaderboard();
 });
 async function loadLeaderboard(){
  const list=$("leaderboard");list.replaceChildren();
- if(!currentUser){const li=document.createElement("li");li.textContent="Sign in to see the RALLY community rankings.";list.append(li);return;}
+ if(!currentUser){const li=document.createElement("li");li.textContent="Create a profile to see the RALLY community rankings.";list.append(li);return;}
  const {data,error}=await supabase.from("profiles").select("username,points,sessions").order("points",{ascending:false}).order("sessions",{ascending:false}).limit(10);
  if(error){const li=document.createElement("li");li.textContent="Leaderboard is temporarily unavailable.";list.append(li);return;}
  if(!data?.length){const li=document.createElement("li");li.textContent="Be the first player on the leaderboard — complete a training session!";list.append(li);return;}
@@ -477,7 +444,7 @@ async function saveTraining(skill,points){
  const {data}=await supabase.from("profiles").select("id,username,avatar_url,avatar_emoji,bio,points,sessions").eq("id",currentUser.id).maybeSingle();
  if(data){profile=data;renderProfile();await loadLeaderboard();}
 }
-setAuthMode("signup");
+setProfileFormMode();
 const legacy=legacyProfile();
 if(legacy){
  $("username").value=legacy.username||"";
@@ -485,7 +452,7 @@ if(legacy){
  if(legacy.avatarImage){selectedAvatarImage=legacy.avatarImage;selectedAvatar="";}
  else if(legacy.avatar){selectedAvatar=legacy.avatar;chooseAvatar(legacy.avatar);}
  if(legacy.avatarImage){selectedAvatarImage=legacy.avatarImage;avatarChanged=true;renderAvatarPreview();}
- notice("authNotice","We found your older browser profile. Create an account to move its player details online.");
+ notice("authNotice","We found your older browser profile. Save this form to move its player details to Supabase.");
 }
 const {data:{session:initialSession}}=await supabase.auth.getSession();
 if(initialSession?.user){
