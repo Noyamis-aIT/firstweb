@@ -475,7 +475,7 @@ async function saveTraining(skill,points){
  const {error}=await supabase.from("training_sessions").insert({user_id:currentUser.id,skill,points});
  if(error){notice("profileNotice","Training could not sync: "+error.message);return;}
  const {data}=await supabase.from("profiles").select("id,username,avatar_url,avatar_emoji,bio,points,sessions").eq("id",currentUser.id).maybeSingle();
- if(data){profile=data;renderProfile();}
+ if(data){profile=data;renderProfile();await loadLeaderboard();}
 }
 setAuthMode("signup");
 const legacy=legacyProfile();
