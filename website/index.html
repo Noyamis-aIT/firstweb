@@ -220,8 +220,8 @@ footer{padding:35px 0;border-top:1px solid var(--line);background:#050d17}.foote
 <div class="panel reveal auth-panel" id="authPanel"><h3 id="authTitle">Create your player account</h3><p class="auth-subtitle" id="authSubtitle">Use your email and a password to save your profile online.</p>
 <form id="authForm">
 <div class="field" id="usernameField"><label for="username">PLAYER NAME</label><input id="username" maxlength="24" minlength="2" placeholder="Choose your display name" autocomplete="nickname" required></div>
-<div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
-<div class="field"><label for="password">PASSWORD</label><input id="password" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password" required></div>
+<div class="field" id="emailField"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+<div class="field" id="passwordField"><label for="password">PASSWORD</label><input id="password" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password" required></div>
 <input id="avatarChoice" type="hidden" value="🏐">
 <div class="avatar-picker" id="avatarPicker"><label>CHOOSE A READY-MADE AVATAR</label><div class="avatar-options" id="avatarOptions"><button class="avatar-option" type="button" data-avatar="🏐" aria-label="Volleyball" aria-pressed="true">🏐</button><button class="avatar-option" type="button" data-avatar="🏆" aria-label="Trophy" aria-pressed="false">🏆</button><button class="avatar-option" type="button" data-avatar="⚡" aria-label="Lightning" aria-pressed="false">⚡</button><button class="avatar-option" type="button" data-avatar="🔥" aria-label="Fire" aria-pressed="false">🔥</button><button class="avatar-option" type="button" data-avatar="🦅" aria-label="Eagle" aria-pressed="false">🦅</button><button class="avatar-option" type="button" data-avatar="🐺" aria-label="Wolf" aria-pressed="false">🐺</button><button class="avatar-option" type="button" data-avatar="🌟" aria-label="Star" aria-pressed="false">🌟</button><button class="avatar-option" type="button" data-avatar="🎯" aria-label="Target" aria-pressed="false">🎯</button></div><div class="avatar-upload-row"><label class="avatar-upload-label" for="avatarUpload">＋ Upload from gallery</label><input id="avatarUpload" type="file" accept="image/jpeg,image/png,image/webp"><span class="avatar-preview-note" id="avatarPreviewNote">Or choose a photo from your device.</span></div></div>
 <div class="field" id="bioField"><label for="bio">SHORT BIO (OPTIONAL)</label><input id="bio" maxlength="100" placeholder="Setter • Outside hitter • Volleyball fan"></div>
@@ -303,12 +303,13 @@ updateScrollEffects();
 const LEGACY_PROFILE_KEY="vball_player_profile_v1";
 let session=null,profile=null,currentUser=null,authMode="signup";
 const notice=(id,msg)=>$(id).textContent=msg;
-let selectedAvatar="🏐",selectedAvatarImage="";
+let selectedAvatar="🏐",selectedAvatarImage="",avatarChanged=false;
 function legacyProfile(){try{return JSON.parse(localStorage.getItem(LEGACY_PROFILE_KEY)||"null")}catch{return null}}
 function setAuthMode(mode){
  authMode=mode;
  const signingIn=mode==="signin";
  $("usernameField").hidden=signingIn;
+ $("emailField").hidden=false;$("passwordField").hidden=false;$("authToggle").hidden=false;$("email").required=true;$("password").required=true;
  $("avatarPicker").hidden=signingIn;
  $("bioField").hidden=signingIn;
  $("username").required=!signingIn;
@@ -318,7 +319,7 @@ function setAuthMode(mode){
  $("authSubmit").textContent=signingIn?"Sign in ↗":"Create account ↗";
  $("authToggle").textContent=signingIn?"New to RALLY? Create an account":"Already have an account? Sign in";
 }
-function chooseAvatar(value){selectedAvatar=value;selectedAvatarImage="";$("avatarChoice").value=value;$("avatarPreviewNote").textContent="Ready-made avatar selected.";renderAvatarPreview();document.querySelectorAll(".avatar-option").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.avatar===value)));}
+function chooseAvatar(value){selectedAvatar=value;selectedAvatarImage="";avatarChanged=true;$("avatarChoice").value=value;$("avatarPreviewNote").textContent="Ready-made avatar selected.";renderAvatarPreview();document.querySelectorAll(".avatar-option").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.avatar===value)));}
 $("avatarOptions").addEventListener("click",e=>{const b=e.target.closest(".avatar-option");if(b)chooseAvatar(b.dataset.avatar);});
 $("avatarUpload").addEventListener("change",e=>{
  const file=e.target.files&&e.target.files[0];if(!file)return;
@@ -331,7 +332,7 @@ $("avatarUpload").addEventListener("change",e=>{
    const canvas=document.createElement("canvas"),size=320;canvas.width=size;canvas.height=size;
    const ctx=canvas.getContext("2d"),scale=Math.max(size/img.width,size/img.height),w=img.width*scale,h=img.height*scale;
    ctx.drawImage(img,(size-w)/2,(size-h)/2,w,h);
-   selectedAvatarImage=canvas.toDataURL("image/jpeg",.82);selectedAvatar="";
+   selectedAvatarImage=canvas.toDataURL("image/jpeg",.82);selectedAvatar="";avatarChanged=true;
    $("avatarChoice").value="";document.querySelectorAll(".avatar-option").forEach(b=>b.setAttribute("aria-pressed","false"));
    $("avatarPreviewNote").textContent="Photo cropped and ready to upload to your account.";
    notice("authNotice","Photo ready. Create your account to save it.");renderAvatarPreview();
@@ -347,7 +348,9 @@ function renderAvatarPreview(){
  $("avatar").innerHTML=html;$("navAvatar").innerHTML=html;
 }
 async function uploadAvatar(user){
- if(!selectedAvatarImage||!selectedAvatarImage.startsWith("data:"))return profile?.avatar_url||null;
+ if(!avatarChanged)return profile?.avatar_url||null;
+ if(!selectedAvatarImage)return null;
+ if(!selectedAvatarImage.startsWith("data:"))return selectedAvatarImage;
  const blob=await fetch(selectedAvatarImage).then(r=>r.blob());
  const path=user.id+"/avatar.jpg";
  const {error}=await supabase.storage.from("avatars").upload(path,blob,{upsert:true,contentType:"image/jpeg",cacheControl:"3600"});
@@ -359,6 +362,7 @@ function renderProfile(){
  const navLabel=$("navProfileLabel"),navAvatar=$("navAvatar");
  if(navLabel&&navAvatar){
   navLabel.textContent=profile?profile.username||currentUser?.email||"Player":"Create profile";
+  navAvatar.innerHTML=profile?(profile.avatar_url?`<img src="${profile.avatar_url}" alt="">`:(profile.avatar_emoji||"🏐")):"+";
   $("navProfileCta").setAttribute("aria-label",profile?"Open "+(profile.username||"player")+"'s profile":"Create your player profile");
  }
  if(!profile){
@@ -375,10 +379,11 @@ function renderProfile(){
  $("totalPoints").textContent=profile.points||0;
  $("totalSessions").textContent=profile.sessions||0;
  $("signOut").hidden=false;
+ $("emailField").hidden=true;$("passwordField").hidden=true;$("authToggle").hidden=true;$("email").required=false;$("password").required=false;
  $("username").value=profile.username||"";
  $("bio").value=profile.bio||"";
  selectedAvatar=profile.avatar_emoji||"🏐";
- selectedAvatarImage=profile.avatar_url||"";
+ selectedAvatarImage=profile.avatar_url||"";avatarChanged=false;
  $("avatarChoice").value=selectedAvatar;
  document.querySelectorAll(".avatar-option").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.avatar===selectedAvatar)));
  $("avatarPreviewNote").textContent=profile.avatar_url?"Your account photo is saved online.":"Ready-made avatar selected.";
@@ -408,7 +413,7 @@ async function saveProfileToSupabase(){
  const {data,error}=await supabase.from("profiles").upsert(updates,{onConflict:"id"}).select().single();
  if(error)throw error;
  profile={...profile,...data};
- selectedAvatarImage=profile.avatar_url||"";
+ selectedAvatarImage=profile.avatar_url||"";avatarChanged=false;
  renderProfile();
  notice("authNotice","Your profile is saved to Supabase and will be available when you sign in on another device.");
  await loadLeaderboard();
@@ -425,6 +430,7 @@ $("authForm").addEventListener("submit",async e=>{
   }
   if(authMode==="signup"){
    const username=$("username").value.trim();
+   const chosenAvatarImage=selectedAvatarImage,chosenAvatar=selectedAvatar;
    if(username.length<2||username.length>24)throw new Error("Choose a player name between 2 and 24 characters.");
    if(password.length<8)throw new Error("Use a password with at least 8 characters.");
    const {data,error}=await supabase.auth.signUp({email,password,options:{data:{username,avatar_emoji:selectedAvatar||"🏐",bio:$("bio").value.trim().slice(0,100)}}});
@@ -436,6 +442,7 @@ $("authForm").addEventListener("submit",async e=>{
    }
    currentUser=data.user;session=data.user;
    await loadProfile(data.user);
+   if(chosenAvatarImage){selectedAvatarImage=chosenAvatarImage;selectedAvatar=chosenAvatar;avatarChanged=true;renderAvatarPreview();}
    await saveProfileToSupabase();
   }else{
    const {data,error}=await supabase.auth.signInWithPassword({email,password});
@@ -476,8 +483,8 @@ if(legacy){
  $("username").value=legacy.username||"";
  $("bio").value=legacy.bio||"";
  if(legacy.avatarImage){selectedAvatarImage=legacy.avatarImage;selectedAvatar="";}
- else if(legacy.avatar)chooseAvatar(legacy.avatar);
- if(legacy.avatarImage)renderAvatarPreview();
+ else if(legacy.avatar){selectedAvatar=legacy.avatar;chooseAvatar(legacy.avatar);}
+ if(legacy.avatarImage){selectedAvatarImage=legacy.avatarImage;avatarChanged=true;renderAvatarPreview();}
  notice("authNotice","We found your older browser profile. Create an account to move its player details online.");
 }
 const {data:{session:initialSession}}=await supabase.auth.getSession();
