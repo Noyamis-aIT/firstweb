@@ -292,7 +292,7 @@ const PROFILE_KEY="vball_player_profile_v1";
 let session=null,profile=null;
 const notice=(id,msg)=>$(id).textContent=msg;
 let selectedAvatar="🏐",selectedAvatarImage="";
-function chooseAvatar(value){selectedAvatar=value;selectedAvatarImage="";$("avatarChoice").value=value;$("avatarPreviewNote").textContent="Ready-made avatar selected.";document.querySelectorAll(".avatar-option").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.avatar===value)));}
+function chooseAvatar(value){selectedAvatar=value;selectedAvatarImage="";$("avatarChoice").value=value;$("avatarPreviewNote").textContent="Ready-made avatar selected.";renderAvatarPreview();document.querySelectorAll(".avatar-option").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.avatar===value)));}
 $("avatarOptions").addEventListener("click",e=>{const b=e.target.closest(".avatar-option");if(b)chooseAvatar(b.dataset.avatar);});
 $("avatarUpload").addEventListener("change",e=>{
  const file=e.target.files&&e.target.files[0];if(!file)return;
@@ -375,7 +375,7 @@ async function saveTraining(skill,points){
  profile.points=(profile.points||0)+points;profile.sessions=(profile.sessions||0)+1;
  if(saveSavedProfile())loadStats();
 }
-profile=readSavedProfile();session=profile;renderProfile();loadLeaderboard();
+profile=readSavedProfile();session=profile;renderProfile();if(!profile)renderAvatarPreview();loadLeaderboard();
 
 /* 3D court and lightweight volleyball physics */
 const canvas=$("court3d"),scene=new THREE.Scene();scene.background=new THREE.Color(0x071522);scene.fog=new THREE.Fog(0x071522,18,38);
