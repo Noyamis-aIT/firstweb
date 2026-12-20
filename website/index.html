@@ -384,10 +384,30 @@ let previous=performance.now();function animate(now){requestAnimationFrame(anima
 if(state.running){
 let dx=0,dz=0;if(keys["a"]||keys["arrowleft"])dx-=1;if(keys["d"]||keys["arrowright"])dx+=1;if(keys["w"]||keys["arrowup"])dz-=1;if(keys["s"]||keys["arrowdown"])dz+=1;if(dx||dz){const n=Math.hypot(dx,dz);state.px=clamp(state.px+dx/n*4.3*dt,-4.25,4.25);state.pz=clamp(state.pz+dz/n*4.3*dt,1.1,8.2);you.position.x=state.px;you.position.z=state.pz}
 state.ball.addScaledVector(state.vel,dt);state.vel.y-=9.8*dt;state.vel.x*=.999;state.vel.z*=.999;state.ball.x=clamp(state.ball.x,-4.7,4.7);
-// Rival follows the ball on its half, then makes one deliberate return per visit.
-if(state.ball.z<-.35&&!state.aiContacted){state.ox+=(state.ball.x-state.ox)*Math.min(1,dt*5.5);state.oz+=((clamp(state.ball.z,-7.5,-1.1))-state.oz)*Math.min(1,dt*3.8);opponent.position.x=state.ox;opponent.position.z=state.oz;
-const inRivalReach=Math.abs(state.ball.x-state.ox)<1.65&&Math.abs(state.ball.z-state.oz)<2.0&&state.ball.y>.55&&state.ball.y<5.1;
-if(inRivalReach){state.aiContacted=true;const missChance=state.lastTouch==="Spike"?.42:.24;if(Math.random()<missChance){$("hudText").textContent="RIVAL MISSED THE BALL — keep watching it!";}else{const aim=clamp((state.px-state.ball.x)*.38+(Math.random()-.5)*3.8,-4.8,4.8);state.vel.set(aim,4.7+Math.random()*1.4,6.0+Math.random()*2.0);state.lastTouch="AI";$("hudText").textContent="RIVAL RETURNS AT AN ANGLE — move to intercept!";}}}
+// Smarter rival: predicts the ball's path, moves quickly into position and returns
+// most playable shots instead of giving away easy points.
+if(state.ball.z<-.35&&!state.aiContacted){
+ const targetZ=clamp(state.ball.z+state.vel.z*.22,-7.7,-1.0);
+ const tToTarget=Math.abs(state.vel.z)>.5?clamp((targetZ-state.ball.z)/state.vel.z,0,.65):0;
+ const predictedX=clamp(state.ball.x+state.vel.x*tToTarget,-4.35,4.35);
+ state.ox+=(predictedX-state.ox)*Math.min(1,dt*8.5);
+ state.oz+=(targetZ-state.oz)*Math.min(1,dt*6.5);
+ opponent.position.x=state.ox;opponent.position.z=state.oz;
+ const inRivalReach=Math.abs(state.ball.x-state.ox)<2.25&&Math.abs(state.ball.z-state.oz)<2.65&&state.ball.y>.45&&state.ball.y<6.2;
+ if(inRivalReach){
+  state.aiContacted=true;
+  const missChance=state.lastTouch==="Spike"?.12:.08;
+  if(Math.random()<missChance){
+   $("hudText").textContent="GREAT ATTACK — the rival couldn't reach it!";
+  }else{
+   const targetX=clamp(state.px+(Math.random()-.5)*2.2,-4.1,4.1);
+   const aim=clamp((targetX-state.ball.x)*.52,-4.6,4.6);
+   state.vel.set(aim,5.0+Math.random()*1.25,7.4+Math.random()*1.8);
+   state.lastTouch="AI";
+   $("hudText").textContent="RIVAL DIGS IT UP AND FIRES BACK — get ready!";
+  }
+ }
+}
 if(state.ball.z>9.2){award("rival")}else if(state.ball.z< -9.2){award("you")}else if(state.ball.y<.36){award(state.ball.z<0?"you":"rival")}
 }
 ballGroup.position.copy(state.ball);ballGroup.rotation.x+=state.spin.x*dt;ballGroup.rotation.y+=state.spin.y*dt;shadow.position.x=state.ball.x;shadow.position.z=state.ball.z;shadow.scale.setScalar(Math.max(.35,1-state.ball.y*.12));camera.position.x+=(state.px*.13-camera.position.x)*dt*.8;camera.lookAt(0,1.2,0);renderer.render(scene,camera)}
