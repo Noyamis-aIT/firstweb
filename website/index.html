@@ -196,11 +196,15 @@ const $=id=>document.getElementById(id);
 const pageForHash={home:"home",discover:"discover",skills:"techniques",game:"game",community:"signin"};
 function showPage(page,hashTarget){
   const allowed=page==="discover"?["discover"]:page==="techniques"?["techniques"]:page==="game"?["game"]:page==="signin"?["signin"]:["home"];
-  document.querySelectorAll("main > section, main > .ticker").forEach(el=>el.classList.toggle("page-hidden",!allowed.includes(el.dataset.page||"")));
+  // Each top-level data-page block is its own page. Never merge sections from
+  // different pages or leave an unlabelled section visible between routes.
+  document.querySelectorAll("main > [data-page]").forEach(el=>{
+    el.classList.toggle("page-hidden",!allowed.includes(el.dataset.page));
+  });
   document.querySelectorAll("#navlinks a").forEach(a=>a.classList.toggle("active",pageForHash[a.getAttribute("href")?.slice(1)]===page));
   $("navlinks").classList.remove("open");
   window.scrollTo({top:0,behavior:"instant"});
-  if(page==="game")requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));
+  if(page==="game")requestAnimationFrame(()=>{window.dispatchEvent(new Event("resize"));});
   if(hashTarget)history.replaceState(null,"","#"+hashTarget);
 }
 document.addEventListener("click",e=>{
@@ -215,9 +219,38 @@ document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",(
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in");else e.target.classList.remove("in")}),{threshold:.12,rootMargin:"0px 0px -5% 0px"});
 document.querySelectorAll(".reveal,.reveal-left").forEach(el=>revealObserver.observe(el));
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let ticking=false,lastY=scrollY;
-function updateScrollEffects(){const now=window.scrollY,delta=now-lastY,ball=$("scrollVolley");ball.classList.toggle("visible",now>30);if(!reduceMotion&&Math.abs(delta)>1){const motionClass=delta>0?"scrolling-down":"scrolling-up";ball.classList.remove("scrolling-down","scrolling-up");void ball.offsetWidth;ball.classList.add(motionClass)}if(!reduceMotion)document.querySelectorAll(".parallax-layer").forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>-100&&r.top<innerHeight+100){const speed=Number(el.dataset.parallaxSpeed)||.15;const offset=Math.max(-85,Math.min(85,(r.top+r.height/2-innerHeight/2)*-speed));el.style.setProperty("--parallax-offset",offset.toFixed(1)+"px")}});lastY=now}
-addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{updateScrollEffects();ticking=false})},{passive:true});
+let ticking=false,lastY=scrollY,lastMotionClass="";
+function updateScrollEffects(){
+  const now=window.scrollY,delta=now-lastY,ball=$("scrollVolley");
+  ball.classList.toggle("visible",now>30);
+  if(!reduceMotion&&Math.abs(delta)>2){
+    const motionClass=delta>0?"scrolling-down":"scrolling-up";
+    // Do not restart the keyframe on every scroll event; that was keeping the
+    // ball trapped at the first frame. Play once when scroll direction changes.
+    if(motionClass!==lastMotionClass){
+      ball.classList.remove("scrolling-down","scrolling-up");
+      void ball.offsetWidth;
+      ball.classList.add(motionClass);
+      lastMotionClass=motionClass;
+    }
+  }
+  if(!reduceMotion){
+    document.querySelectorAll(".parallax-layer").forEach(el=>{
+      const r=el.getBoundingClientRect();
+      if(r.bottom>-100&&r.top<innerHeight+100){
+        const speed=Number(el.dataset.parallaxSpeed)||.15;
+        const offset=Math.max(-85,Math.min(85,(r.top+r.height/2-innerHeight/2)*-.35*speed/.15));
+        el.style.setProperty("--parallax-offset",offset.toFixed(1)+"px");
+      }
+    });
+  }
+  lastY=now;
+}
+addEventListener("scroll",()=>{
+  if(ticking)return;
+  ticking=true;
+  requestAnimationFrame(()=>{updateScrollEffects();ticking=false;});
+},{passive:true});
 updateScrollEffects();
 
 /* Browser-based player profile — no account, email, or password required */
@@ -299,7 +332,7 @@ if(skill==="Receive"){state.vel.set(clamp((state.px-b.x)*.35,-1.8,1.8),5.8,-1.15
 else if(skill==="Set"){state.vel.set(clamp((state.px-b.x)*.2,-1.2,1.2),7.1,-.65);state.lastTouch=skill;state.touches=Math.max(2,state.touches+1);saveTraining(skill,2);$("hudText").textContent="SET — now JUMP and SPIKE across the net"}
 else if(skill==="Spike"){if(state.air<=0){$("hudText").textContent="Press JUMP, then SPIKE while the ball is close";return}state.vel.set(clamp((state.ox-b.x)*.32+(Math.random()-.5)*1.2,-3.2,3.2),4.2,-11.8);state.lastTouch=skill;state.touches=3;saveTraining(skill,3);$("hudText").textContent="SPIKE! Powerful attack sent toward the rival!"}
 state.cooldown=.22;state.aiContacted=false}
-async function saveTraining(skill,points){if(!session||points<=0)return;const {error}=await db.from("training_sessions").insert({user_id:session.user.id,skill,points});if(error){notice("profileNotice","Training saved locally only: "+error.message);return}loadStats();loadLeaderboard()}
+// Training progress is saved to the browser profile above; no remote auth/database call is used.
 function move(dx,dz=0){state.px=clamp(state.px+dx*.16,-4.25,4.25);state.pz=clamp(state.pz+dz*.16,1.2,8.1);you.position.x=state.px;you.position.z=state.pz}
 function jump(){if(state.air<=0){state.air=.95;you.position.y=.8;$("hudText").textContent="JUMP — time your spike as the ball comes close"}}
 $("startGame").addEventListener("click",start);$("resetGame").addEventListener("click",()=>{state.score=0;state.rival=0;$("playerScore").textContent="0";$("rivalScore").textContent="0";state.running=false;placeBall();$("gameStatus").textContent="Match reset";$("hudText").textContent="Press start to begin"});
@@ -317,6 +350,6 @@ if(inRivalReach){state.aiContacted=true;const missChance=state.lastTouch==="Spik
 if(state.ball.z>9.2){award("rival")}else if(state.ball.z< -9.2){award("you")}else if(state.ball.y<.36){award(state.ball.z<0?"you":"rival")}
 }
 ballGroup.position.copy(state.ball);ballGroup.rotation.x+=state.spin.x*dt;ballGroup.rotation.y+=state.spin.y*dt;shadow.position.x=state.ball.x;shadow.position.z=state.ball.z;shadow.scale.setScalar(Math.max(.35,1-state.ball.y*.12));camera.position.x+=(state.px*.13-camera.position.x)*dt*.8;camera.lookAt(0,1.2,0);renderer.render(scene,camera)}
-requestAnimationFrame(animate);placeBall();authMode();
+requestAnimationFrame(animate);placeBall();
 </script>
 </body></html>
