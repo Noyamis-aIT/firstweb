@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Cpath d='M14 12h24c11 0 17 6 17 15 0 7-4 12-11 14l12 11H39L29 43h-3v9H14V12zm12 11v10h11c4 0 6-2 6-5s-2-5-6-5H26z' fill='%23ffca70'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Cpath d='M14 12h24c11 0 17 6 17 15 0 7-4 12-11 14l12 11H39L29 43h-3v9H14V12zm12 11v10h11c4 0 6-2 6-5s-2-5-6-5H26z' fill='%23ffca70'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1020;--panel:#171d34;--panel2:#222b48;--blue:#8b5cf6;--cyan:#47e5cf;--lime:#ffca70;--white:#fff8ef;--muted:#b4bdd0;--line:#ffffff1b;--max:1200px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.eyebrow{color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:25px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px}.section-title{font:900 clamp(2.8rem,6vw,5.2rem)/.9 "Barlow Condensed";letter-spacing:-.02em;text-transform:uppercase;margin:14px 0}.muted{color:var(--muted);line-height:1.8}.btn{border:0;border-radius:4px;padding:15px 22px;background:var(--lime);color:#081421;font-weight:900;display:inline-flex;align-items:center;gap:12px;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #ffca7033}.btn.ghost{background:transparent;color:white;border:1px solid #ffffff55}.btn.small{padding:10px 15px;font-size:.8rem}
@@ -126,6 +126,25 @@ footer{padding:35px 0;border-top:1px solid var(--line);background:#050d17}.foote
 .court-3d-shadow{position:absolute;width:76%;height:16px;bottom:5%;background:#0006;filter:blur(12px);transform:rotate(-12deg)}
 @media(max-width:850px){.hero-layout{grid-template-columns:1fr}.hero-inner{max-width:760px}.hero-portrait{height:430px;margin-top:15px}.court-3d-explainer{grid-template-columns:1fr}.court-3d-stage{height:330px}}
 @media(max-width:600px){.hero-layout{width:calc(100% - 30px)}.hero-portrait{height:340px}.portrait-stamp{font-size:1.3rem}.portrait-caption{bottom:3%;right:0}.court-3d-explainer{padding:18px}.court-3d-stage{height:270px}.court-3d-plane{width:95%;height:72%}.court-spot b{width:29px;height:29px;font-size:.95rem}.court-spot small{font-size:.45rem}}
+
+/* Editorial typography system: athletic display + clean utility + expressive accents */
+:root{--font-display:"Barlow Condensed",sans-serif;--font-body:"DM Sans",sans-serif;--font-editorial:"Playfair Display",Georgia,serif;--font-ui:"Space Grotesk","DM Sans",sans-serif}
+body{font-family:var(--font-body);font-kerning:normal}
+h1,h2,h3,h4,h5,h6,.section-title,.hero h1,.brand,.ticker-track,.hero-meta strong,.facts strong,.profile-stats strong{font-family:var(--font-display);font-optical-sizing:auto}
+h1,h2,h3,h4{ text-wrap:balance }
+p{ text-wrap:pretty }
+.section-title{letter-spacing:-.035em}
+.hero h1{letter-spacing:-.055em}
+.hero p,.intro-copy p,.muted,.home-feature p,.info-card p,.system-card p{font-family:var(--font-body);letter-spacing:.005em}
+.eyebrow,.skill small,.system-number,.facts span,.hero-meta span{font-family:var(--font-ui);letter-spacing:.16em}
+p strong,.muted strong{color:var(--cyan);font-weight:800}
+em,.editorial-accent{font-family:var(--font-editorial);font-weight:600;font-style:italic;color:var(--lime);letter-spacing:-.025em}
+blockquote{margin:28px 0;padding:18px 22px 18px 25px;border-left:3px solid var(--lime);background:linear-gradient(90deg,#ffca7010,transparent);font:italic 600 clamp(1.15rem,2vw,1.55rem)/1.55 var(--font-editorial);color:#f4eee4}
+.skill h3,.panel h3,.home-feature h3,.info-card h3,.system-card h3{letter-spacing:.015em}
+.btn,.game-actions button,.touch-controls button,.link-btn{font-family:var(--font-ui);letter-spacing:.015em}
+.navlinks{font-family:var(--font-ui);letter-spacing:.01em}
+@media(max-width:700px){.section-title{letter-spacing:-.025em}.hero h1{letter-spacing:-.045em}}
+
 </style>
 </head>
 <body>
